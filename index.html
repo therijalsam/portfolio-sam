@@ -4,9 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Your Name</title>
+    <title>Hello</title>
 
     <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
 </head>
 
 <body>
@@ -17,102 +23,267 @@
         <header class="hero">
 
             <div class="hero-content">
-                <h1>Your Name</h1>
+
+                <h1>Samrakshan (Sam) Rijal</h1>
 
                 <p class="subtitle">
-                    Your Major<br>
-                    Your University
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    Electrical Engineering — Computer Engineering
+                    <br>
+
+                    <i class="fa-solid fa-building-columns"></i>
+                    Texas State University
                 </p>
 
                 <p class="intro">
-                    Write a short introduction about yourself here.
-                    Describe your interests, the type of work you do,
-                    and the areas you are interested in.
+                    I’m an Electrical Engineering student with a Computer Engineering
+                    concentration at Texas State University, focused on building low-level
+                    software and embedded systems that interact closely with hardware.
+                    I enjoy working on embedded systems, robotics, system software,
+                    performance optimization, and computer architecture.
                 </p>
 
                 <div class="links">
-                    <a href="#">GitHub</a>
-                    <a href="#">LinkedIn</a>
-                    <a href="#">Email</a>
+
+                    <a
+                        href="https://github.com/therijalsam"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <i class="fa-brands fa-github"></i>
+                        GitHub
+                    </a>
+
+                    <a
+                        href="https://www.linkedin.com/in/therijalsam/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <i class="fa-brands fa-linkedin"></i>
+                        LinkedIn
+                    </a>
+
+                    <a href="mailto:therijalsamrakshan96@gmail.com">
+                        <i class="fa-solid fa-envelope"></i>
+                        Email
+                    </a>
+
                 </div>
+
             </div>
 
+
+            <!-- Profile Picture -->
             <div class="profile">
-                <img src="images/profile.jpg" alt="Profile picture">
+
+                <img
+                    src="images/profile.jpeg"
+                    alt="Samrakshan Rijal profile picture"
+                >
+
             </div>
 
         </header>
 
 
         <!-- About -->
-        <section>
+        <section id="about">
 
-            <h2>About</h2>
+            <h2>
+                <i class="fa-solid fa-user"></i>
+                About
+            </h2>
 
             <p>
-                Write information about yourself here. You can mention
-                your education, interests, engineering focus, research,
-                or career goals.
+                I’m an Electrical Engineering student with a Computer Engineering
+                concentration at Texas State University, interested in embedded software,
+                low-level systems, robotics, and system architecture. I enjoy working close
+                to hardware and building reliable, efficient software using C, C++, Rust,
+                and Linux.
+            </p>
+
+            <p>
+                My projects include embedded communication with SPI, I2C, UART, and DMA,
+                distributed systems, performance benchmarking, and robotics visualization
+                tools. I enjoy understanding how systems work from the hardware level up
+                and improving their performance through practical experimentation and
+                debugging.
+            </p>
+
+            <p>
+                I’m especially interested in embedded systems, firmware, autonomous
+                systems, robotics, infrastructure software, and computer architecture.
+                My goal is to continue building real-world systems while developing deeper
+                experience in low-level and performance-oriented engineering.
             </p>
 
         </section>
 
 
         <!-- News -->
-        <section>
+        <section id="news">
 
-            <h2>News</h2>
+            <h2>
+                <i class="fa-solid fa-newspaper"></i>
+                News
+            </h2>
 
             <ul class="news">
+
                 <li>
-                    <strong>Month Year</strong> —
-                    Add your latest update here.
+                    <strong>2026</strong> —
+                    Started embedded systems research under the mentorship of
+                    Dr. Yoichi Miyahara at Texas State University.
                 </li>
 
                 <li>
-                    <strong>Month Year</strong> —
-                    Add another update here.
+                    <strong>2026</strong> —
+                    Selected for PEARC 2026 (Practice and Experience in Advanced
+                    Research Computing) to present my research on autonomous drone
+                    systems and human-drone interaction.
                 </li>
 
                 <li>
-                    <strong>Month Year</strong> —
-                    Add another update here.
+                    <strong>2025</strong> —
+                    Joined the Google Developers Group as an Event Organizer and
+                    was later promoted to Vice President.
                 </li>
+
+                <li>
+                    <strong>2025</strong> —
+                    Joined Prof. Tsz-Chiu Au’s research group at Texas State University
+                    as a research intern, working on autonomous drone systems and
+                    human-drone interaction.
+                </li>
+
+                <li>
+                    <strong>2025</strong> —
+                    Placed 3rd in the Texas State University Datathon.
+                </li>
+
+                <li>
+                    <strong>2024</strong> —
+                    Joined Texas State University Concessions as a student worker,
+                    assisting with event operations for football and basketball games.
+                </li>
+
+                <li>
+                    <strong>2024</strong> —
+                    Volunteered at JRFm, organized by SIAM at Texas State University,
+                    assisting with event organization and logistics.
+                </li>
+
+                <li>
+                    <strong>2024</strong> —
+                    Participated in the Texas State University Datathon for the first time.
+                </li>
+
+                
+
+                <li>
+                    <strong>2024</strong> —
+                    
+                    Received a Texas State University merit scholarship covering
+                    full tuition and moved to the United States and began studying at Texas State
+                    University in January 2024.
+                </li>
+
             </ul>
 
         </section>
 
 
         <!-- Projects -->
-        <section>
+        <section id="projects">
 
-            <h2>Selected Projects</h2>
+            <h2>
+                <i class="fa-solid fa-code"></i>
+                Selected Projects
+            </h2>
 
 
+            <!-- Project 1: STM32 SPI/DMA Benchmark -->
             <article class="project">
 
                 <img
-                    src="images/project1.jpg"
-                    alt="Project image"
+                    src="images/project1.png"
+                    alt="STM32U585 SPI DMA Performance Benchmark"
                     class="project-image"
                 >
 
                 <div class="project-content">
 
-                    <h3>Project One</h3>
+                    <h3>
+                        <i class="fa-solid fa-microchip"></i>
+                        STM32U585 SPI/DMA Performance Benchmark
+                    </h3>
 
                     <p>
-                        Write a short description explaining what this
-                        project does and why you built it.
+                        An embedded Rust benchmarking project for evaluating SPI
+                        communication performance on the STM32U585. The project
+                        measures transfer timing and throughput while comparing
+                        blocking SPI transfers with DMA-based communication.
                     </p>
 
                     <p class="technologies">
-                        Technology • Technology • Technology
+                        Rust • STM32U585 • Embassy • SPI • DMA • ARM Cortex-M33 • probe-rs
                     </p>
 
                     <div class="project-links">
-                        <a href="#">GitHub</a>
-                        <a href="#">Details</a>
+
+                        <a
+                            href="https://github.com/therijalsam/stm32u585-spi-benchmark"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <i class="fa-brands fa-github"></i>
+                            GitHub
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- Project 2: Cone -->
+            <article class="project">
+
+                <img
+                    src="images/project5.jpg"
+                    alt="Cone Distributed Device Management System"
+                    class="project-image"
+                >
+
+                <div class="project-content">
+
+                    <h3>
+                        <i class="fa-solid fa-network-wired"></i>
+                        Cone
+                    </h3>
+
+                    <p>
+                        A C++ distributed device management system for Linux devices.
+                        Cone enables devices on a local network to discover and
+                        communicate with each other, execute remote commands,
+                        transfer files, and monitor system information.
+                    </p>
+
+                    <p class="technologies">
+                        C++ • Linux • TCP/IP • UDP • Networking • CMake
+                    </p>
+
+                    <div class="project-links">
+
+                        <a
+                            href="https://github.com/therijalsam/Cone"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <i class="fa-brands fa-github"></i>
+                            GitHub
+                        </a>
+
                     </div>
 
                 </div>
@@ -120,30 +291,45 @@
             </article>
 
 
+
+            <!-- Project 3: 3D Rendering using SDL3 -->
             <article class="project">
 
                 <img
-                    src="images/project2.jpg"
-                    alt="Project image"
+                    src="images/project6.png"
+                    alt="3D Rendering using SDL3"
                     class="project-image"
                 >
 
                 <div class="project-content">
 
-                    <h3>Project Two</h3>
+                    <h3>
+                        <i class="fa-solid fa-cube"></i>
+                        3D Rendering using SDL3
+                    </h3>
 
                     <p>
-                        Write a short description explaining what this
-                        project does and what technologies were used.
+                        A C++ 3D rendering project built with SDL3 that explores
+                        graphics programming, coordinate transformations, camera
+                        movement, model rendering, and the fundamentals of a
+                        software-based rendering pipeline.
                     </p>
 
                     <p class="technologies">
-                        Technology • Technology • Technology
+                        C++ • SDL3 • CMake • 3D Graphics • Rendering
                     </p>
 
                     <div class="project-links">
-                        <a href="#">GitHub</a>
-                        <a href="#">Details</a>
+
+                        <a
+                            href="https://github.com/therijalsam/3dusingsdl3"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <i class="fa-brands fa-github"></i>
+                            GitHub
+                        </a>
+
                     </div>
 
                 </div>
@@ -151,28 +337,272 @@
             </article>
 
 
+            <!-- Project 4: Image Coordinates -->
             <article class="project">
 
                 <img
-                    src="images/project3.jpg"
-                    alt="Project image"
+                    src="images/project7.png"
+                    alt="Image Coordinates Tool"
                     class="project-image"
                 >
 
                 <div class="project-content">
 
-                    <h3>Project Three</h3>
+                    <h3>
+                        <i class="fa-solid fa-location-crosshairs"></i>
+                        Image Coordinates Tool
+                    </h3>
 
                     <p>
-                        Write a short description explaining your project.
+                        An interactive visualization and annotation tool for selecting
+                        points on images, calculating image coordinates, and exporting
+                        coordinate data for robotics and autonomous systems research.
                     </p>
 
                     <p class="technologies">
-                        Technology • Technology • Technology
+                        C++ • SDL • Dear ImGui • OpenCV • CMake
                     </p>
 
                     <div class="project-links">
-                        <a href="#">GitHub</a>
+
+                        <a
+                            href="https://github.com/therijalsam/image_coordinates"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <i class="fa-brands fa-github"></i>
+                            GitHub
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- Project 5: Distributed Stoplight -->
+            <article class="project">
+
+                <img
+                    src="images/project2.jpeg"
+                    alt="Distributed Stoplight System using GPIO"
+                    class="project-image"
+                >
+
+                <div class="project-content">
+
+                    <h3>
+                        <i class="fa-solid fa-traffic-light"></i>
+                        Distributed Stoplight System using GPIO
+                    </h3>
+
+                    <p>
+                        A distributed embedded traffic-light system using GPIO
+                        communication between embedded boards. The project coordinates
+                        traffic states through low-level GPIO control and deterministic
+                        timing.
+                    </p>
+
+                    <p class="technologies">
+                        C • ARM • GPIO • Embedded Systems • Memory-Mapped I/O
+                    </p>
+
+                    <div class="project-links">
+
+                        <a
+                            href="https://github.com/therijalsam/Distributed-Stoplight-System-using-GPIO"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <i class="fa-brands fa-github"></i>
+                            GitHub
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- Project 6: SPI -->
+            <article class="project">
+
+                <img
+                    src="images/project3.png"
+                    alt="SPI Inertial Measurement System"
+                    class="project-image"
+                >
+
+                <div class="project-content">
+
+                    <h3>
+                        <i class="fa-solid fa-gauge-high"></i>
+                        SPI Inertial Measurement System
+                    </h3>
+
+                    <p>
+                        A real-time embedded sensor communication project using SPI.
+                        The system reads sensor data through low-level register
+                        communication and processes the measurements for real-time output.
+                    </p>
+
+                    <p class="technologies">
+                        C • SPI • UART • Sensors • ARM • Register-Level Programming
+                    </p>
+
+                    <div class="project-links">
+
+                        <a
+                            href="https://github.com/therijalsam/SPI"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <i class="fa-brands fa-github"></i>
+                            GitHub
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- Project 7: ADC and Servo -->
+            <article class="project">
+
+                <img
+                    src="images/project4.jpeg"
+                    alt="ADC and Servo Control System"
+                    class="project-image"
+                >
+
+                <div class="project-content">
+
+                    <h3>
+                        <i class="fa-solid fa-sliders"></i>
+                        ADC & Servo Control System
+                    </h3>
+
+                    <p>
+                        A low-level embedded project that reads analog input through
+                        an ADC and maps the measured value to real-time servo movement
+                        using PWM control.
+                    </p>
+
+                    <p class="technologies">
+                        C • ADC • PWM • Servo Control • Timers • Embedded Systems
+                    </p>
+
+                    <div class="project-links">
+
+                        <a
+                            href="https://github.com/therijalsam/ADCandSERVO"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <i class="fa-brands fa-github"></i>
+                            GitHub
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- Project 8: I2C Temperature Sensor Interface -->
+<article class="project">
+
+    <img
+        src="images/project9.png"
+        alt="I2C Temperature Sensor Interface"
+        class="project-image"
+    >
+
+    <div class="project-content">
+
+        <h3>
+            <i class="fa-solid fa-temperature-half"></i>
+            I2C Temperature Sensor Interface
+        </h3>
+
+        <p>
+            A low-level embedded temperature monitoring system that communicates
+            with an LM75B sensor over I2C. The project reads raw temperature data
+            directly from sensor registers, processes signed 11-bit temperature
+            values, and outputs real-time measurements through UART and a
+            7-segment display.
+        </p>
+
+        <p class="technologies">
+            C • I2C • LM75B • UART • ARM • 7-Segment Display • Register-Level Programming
+        </p>
+
+        <div class="project-links">
+
+            <a
+                href="https://github.com/therijalsam/i2c-temperature-sensor-interface"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                <i class="fa-brands fa-github"></i>
+                GitHub
+            </a>
+
+        </div>
+
+    </div>
+
+</article>
+
+
+            
+
+
+            
+
+
+
+
+            <!-- Project 9: Shift Maker -->
+            <article class="project">
+
+                <img
+                    src="images/project8.png"
+                    alt="Shift Maker App"
+                    class="project-image"
+                >
+
+                <div class="project-content">
+
+                    <h3>
+                        <i class="fa-solid fa-calendar-days"></i>
+                        Shift Maker App
+                    </h3>
+
+                    <p>
+                        A web application for creating and managing employee shift
+                        schedules through a simple and responsive interface.
+                    </p>
+
+                    <p class="technologies">
+                        React • TypeScript • Vite • JavaScript • Web Development
+                    </p>
+
+                    <div class="project-links">
+
+                        <a
+                            href="https://github.com/therijalsam/Shiftmakerapp"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <i class="fa-brands fa-github"></i>
+                            GitHub
+                        </a>
+
                     </div>
 
                 </div>
@@ -183,20 +613,69 @@
 
 
         <!-- Research -->
-        <section>
+        <section id="research">
 
-            <h2>Research</h2>
+            <h2>
+                <i class="fa-solid fa-flask"></i>
+                Research
+            </h2>
 
+
+            <!-- Embedded Systems Research -->
             <div class="item">
 
-                <h3>Research Project</h3>
+                <h3>Embedded Systems & Performance Research</h3>
 
                 <p class="secondary">
-                    University / Organization
+                    <i class="fa-solid fa-building-columns"></i>
+                    Texas State University · 2026 – Present
+                </p>
+
+                <p class="secondary">
+                    <i class="fa-solid fa-user-tie"></i>
+                    Mentored by Dr. Yoichi Miyahara
                 </p>
 
                 <p>
-                    Write a description of your research work here.
+                    Conduct research in embedded systems with a focus on low-level
+                    communication, hardware-software interaction, and performance
+                    optimization. My work includes benchmarking SPI communication on
+                    STM32 microcontrollers, comparing blocking and DMA-based transfers,
+                    measuring transfer latency and throughput, and studying how different
+                    communication methods affect embedded system performance.
+                </p>
+
+                <p class="technologies">
+                    STM32 • Rust • Embassy • C/C++ • SPI • DMA • ARM • Embedded Systems
+                </p>
+
+            </div>
+
+
+            <!-- Autonomous Drone Research -->
+            <div class="item">
+
+                <h3>Autonomous Drone Systems & Human-Drone Interaction</h3>
+
+                <p class="secondary">
+                    <i class="fa-solid fa-building-columns"></i>
+                    Texas State University · 2025 – Present
+                </p>
+
+                <p class="secondary">
+                    <i class="fa-solid fa-user-tie"></i>
+                    Prof. Tsz-Chiu Au’s Research Group
+                </p>
+
+                <p>
+                    Conduct research on autonomous drone systems, interactive drone
+                    applications, and human-drone interaction. I develop planning,
+                    visualization, and annotation tools that support robotics experiments
+                    and help represent spatial information for autonomous systems.
+                </p>
+
+                <p class="technologies">
+                    C++ • SDL • Dear ImGui • OpenCV • Robotics • Autonomous Systems
                 </p>
 
             </div>
@@ -205,35 +684,27 @@
 
 
         <!-- Experience -->
-        <section>
+        <section id="experience">
 
-            <h2>Experience</h2>
-
-            <div class="item">
-
-                <h3>Your Position</h3>
-
-                <p class="secondary">
-                    Company / University · Year – Year
-                </p>
-
-                <p>
-                    Write a short description of your work or responsibilities.
-                </p>
-
-            </div>
-
+            <h2>
+                <i class="fa-solid fa-briefcase"></i>
+                Experience
+            </h2>
 
             <div class="item">
 
-                <h3>Your Position</h3>
+                <h3>Research Assistant — Robotics & Autonomous Systems</h3>
 
                 <p class="secondary">
-                    Company / Organization · Year – Year
+                    <i class="fa-solid fa-building-columns"></i>
+                    Texas State University · May 2025 – Present
                 </p>
 
                 <p>
-                    Write a short description here.
+                    Conduct research on autonomous drone systems and human-drone
+                    interaction. Develop planning, visualization, and annotation tools
+                    using C++, SDL, Dear ImGui, and OpenCV to support robotics
+                    experiments and interactive drone applications.
                 </p>
 
             </div>
@@ -242,65 +713,119 @@
 
 
         <!-- Skills -->
-        <section>
+        <section id="skills">
 
-            <h2>Skills</h2>
+            <h2>
+                <i class="fa-solid fa-microchip"></i>
+                Skills
+            </h2>
 
             <p>
-                <strong>Languages:</strong>
-                Language, Language, Language, Language
+                <strong>
+                    <i class="fa-solid fa-code"></i>
+                    Languages:
+                </strong>
+
+                C, C++, Rust, Python, Java, JavaScript, TypeScript, Bash, SQL
             </p>
 
             <p>
-                <strong>Embedded:</strong>
-                Technology, Technology, Technology
+                <strong>
+                    <i class="fa-solid fa-microchip"></i>
+                    Embedded Systems:
+                </strong>
+
+                STM32, ARM, STM32 HAL, Embassy Rust, SPI, I2C, UART,
+                DMA, GPIO, PWM, ADC, ST-LINK, probe-rs
             </p>
 
             <p>
-                <strong>Tools:</strong>
-                Tool, Tool, Tool, Tool
+                <strong>
+                    <i class="fa-solid fa-screwdriver-wrench"></i>
+                    Tools & Development:
+                </strong>
+
+                Linux, Git, GitHub, CMake, Ninja, Make, GDB,
+                VS Code, CLion, Docker, Kubernetes, Cargo, Rustup,
+                Clang, GCC, Valgrind, Perf, Wireshark
             </p>
 
             <p>
-                <strong>Other:</strong>
-                Skill, Skill, Skill
+                <strong>
+                    <i class="fa-solid fa-cube"></i>
+                    Graphics & Robotics:
+                </strong>
+
+                OpenGL, SDL2, SDL3, GLFW, GLM, Dear ImGui, OpenCV
+            </p>
+
+            <p>
+                <strong>
+                    <i class="fa-solid fa-network-wired"></i>
+                    Systems:
+                </strong>
+
+                TCP/IP, UDP, Distributed Systems, Linux Programming,
+                Multithreading, Computer Architecture, Parallel Programming,
+                Performance Optimization
+            </p>
+
+            <p>
+                <strong>
+                    <i class="fa-solid fa-layer-group"></i>
+                    Web:
+                </strong>
+
+                React, HTML, CSS, Node.js, REST APIs
             </p>
 
         </section>
 
 
-        <!-- Awards
-        <section>
-
-            <h2>Awards & Activities</h2>
-
-            <ul>1
-                <li>Dummy Award — Year</li>
-                <li>Dummy Organization — Position</li>
-                <li>Dummy Competition — Result</li>
-            </ul>
-
-        </section> -->
-
-
         <!-- Contact -->
-        <section>
+        <section id="contact">
 
-            <h2>Contact</h2>
+            <h2>
+                <i class="fa-solid fa-address-card"></i>
+                Contact
+            </h2>
 
             <p>
+                <i class="fa-solid fa-envelope"></i>
+
                 Email:
-                <a href="#">your@email.com</a>
+
+                <a href="mailto:therijalsamrakshan96@gmail.com">
+                    therijalsamrakshan96@gmail.com
+                </a>
             </p>
 
             <p>
+                <i class="fa-brands fa-github"></i>
+
                 GitHub:
-                <a href="#">github.com/username</a>
+
+                <a
+                    href="https://github.com/therijalsam"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    github.com/therijalsam
+                </a>
             </p>
 
             <p>
+                <i class="fa-brands fa-linkedin"></i>
+
                 LinkedIn:
-                <a href="#">linkedin.com/in/username</a>
+
+                <a
+                    href="https://www.linkedin.com/in/therijalsam/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    linkedin.com/in/therijalsam/
+                </a>
             </p>
 
         </section>
@@ -310,7 +835,7 @@
         <footer>
 
             <p>
-                © 2026 Your Name
+                © 2026 Samrakshan (Sam) Rijal
             </p>
 
         </footer>
