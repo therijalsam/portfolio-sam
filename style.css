@@ -1,3 +1,7 @@
+/* Fonts */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Michroma&display=swap");
+
+
 * {
     box-sizing: border-box;
 }
@@ -12,10 +16,7 @@ body {
     background: #ffffff;
     color: #222222;
 
-    font-family:
-        Arial,
-        Helvetica,
-        sans-serif;
+    font-family: "IBM Plex Sans", sans-serif;
 
     font-size: 16px;
     line-height: 1.65;
@@ -51,10 +52,14 @@ body {
 }
 
 .hero h1 {
-    margin: 0 0 10px 0;
+    margin: 0 0 12px 0;
 
-    font-size: 36px;
-    font-weight: 600;
+    font-family: "Michroma", sans-serif;
+    font-size: 30px;
+    font-weight: 400;
+
+    line-height: 1.4;
+    letter-spacing: 0.5px;
 }
 
 .subtitle {
@@ -63,6 +68,7 @@ body {
     color: #555555;
 
     font-size: 17px;
+    font-weight: 500;
 }
 
 .intro {
@@ -119,19 +125,26 @@ section {
 h2 {
     margin: 0 0 20px 0;
 
-    padding-bottom: 7px;
+    padding-bottom: 9px;
 
     border-bottom: 1px solid #dddddd;
 
-    font-size: 23px;
-    font-weight: 600;
+    font-family: "Michroma", sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+
+    line-height: 1.5;
+    letter-spacing: 0.3px;
 }
 
 h3 {
     margin: 0 0 8px 0;
 
-    font-size: 19px;
-    font-weight: 600;
+    font-family: "Michroma", sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+
+    line-height: 1.6;
 }
 
 
@@ -143,6 +156,10 @@ h3 {
 
 .news li {
     margin-bottom: 8px;
+}
+
+.news strong {
+    font-weight: 600;
 }
 
 
@@ -179,7 +196,11 @@ h3 {
 .technologies {
     color: #666666;
 
-    font-size: 14px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    font-weight: 400;
+
+    line-height: 1.6;
 }
 
 .project-links {
@@ -205,6 +226,18 @@ h3 {
     color: #666666;
 
     font-size: 15px;
+    font-weight: 500;
+}
+
+
+/* Skills */
+
+#skills strong {
+    font-weight: 600;
+}
+
+#skills p {
+    margin: 10px 0;
 }
 
 
@@ -231,44 +264,58 @@ footer {
     text-align: center;
 }
 
+
 /* Icons */
 
 h2 i {
     margin-right: 8px;
+
+    font-family: "Font Awesome 6 Free";
     font-size: 0.9em;
 }
 
 h3 i {
     margin-right: 6px;
+
+    font-family: "Font Awesome 6 Free";
     font-size: 0.85em;
 }
 
 .subtitle i {
     width: 22px;
+
     text-align: center;
+
     margin-right: 5px;
 }
 
 .links a {
     display: inline-flex;
+
     align-items: center;
+
     gap: 6px;
 }
 
 .project-links a {
     display: inline-flex;
+
     align-items: center;
+
     gap: 5px;
 }
 
 #skills strong i {
     width: 22px;
+
     text-align: center;
 }
 
 #contact p i {
     width: 22px;
+
     text-align: center;
+
     margin-right: 5px;
 }
 
@@ -297,7 +344,15 @@ h3 i {
     }
 
     .hero h1 {
-        font-size: 30px;
+        font-size: 24px;
+    }
+
+    h2 {
+        font-size: 16px;
+    }
+
+    h3 {
+        font-size: 14px;
     }
 
     .project {
@@ -309,5 +364,9 @@ h3 i {
         height: auto;
 
         max-height: 250px;
+    }
+
+    .technologies {
+        font-size: 12px;
     }
 }
