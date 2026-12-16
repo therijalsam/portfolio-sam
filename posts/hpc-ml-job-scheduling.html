@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="An experimental study of machine learning-based HPC job scheduling."
+    >
+
+    <title>
+        ML-Based HPC Job Scheduling | Sam Rijal
+    </title>
+
+    <link rel="stylesheet" href="../style.css">
+
+    <link rel="stylesheet" href="article.css">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+</head>
+
+<body>
+
+    <main class="container blog-container">
+
+        <!-- Navigation -->
+
+        <nav class="article-nav">
+
+            <a href="../index.html#blog">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Blog
+            </a>
+
+            <a href="../index.html">
+                <i class="fa-solid fa-house"></i>
+                Home
+            </a>
+
+        </nav>
+
+
+        <!-- Article -->
+
+        <article class="blog-article">
+
+            <header class="article-header">
+
+                <p class="technologies">
+                    HPC • Machine Learning • Performance Analysis
+                </p>
+
+                <h1>
+                    Can Machine Learning Improve HPC Job Scheduling?
+                    What Our Experiments Revealed
+                </h1>
+
+                <p class="secondary">
+                    December 2026 · Samrakshan (Sam) Rijal
+                </p>
+
+                <p class="secondary">
+                    Project collaborator: James Bista
+                    · EE 4331 · Texas State University
+                </p>
+
+                <p class="article-lead">
+                    For our machine learning course project, we investigated
+                    whether predicting job runtimes and accounting for time
+                    spent in a queue could improve high-performance computing
+                    job scheduling. Our validation results looked promising,
+                    but the held-out experiments told a different story.
+                </p>
+
+                <div class="article-links">
+
+                    <a
+                        href="https://github.com/therijalsam/ml-hpc-job-scheduling"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <i class="fa-brands fa-github"></i>
+                        Source Code
+                    </a>
+
+                    <a
+                        href="https://github.com/therijalsam/ml-hpc-job-scheduling/blob/main/Final_Project.tex"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <i class="fa-solid fa-file-code"></i>
+                        Project Report
+                    </a>
+
+                </div>
+
+            </header>
+
+
+            <!-- Experiment Highlights -->
+
+            <div class="article-stats">
+
+                <div>
+                    <strong>150,001</strong>
+                    <span>Expanded workload records</span>
+                </div>
+
+                <div>
+                    <strong>1,024</strong>
+                    <span>Simulated processors</span>
+                </div>
+
+                <div>
+                    <strong>23.17%</strong>
+                    <span>Validation P95 reduction</span>
+                </div>
+
+                <div>
+                    <strong>0.00%</strong>
+                    <span>Held-out P95 reduction</span>
+                </div>
+
+            </div>
+
+
+            <!-- Problem Statement -->
+
+            <section id="problem">
+
+                <h2>1. The Scheduling Problem</h2>
+
+                <p>
+                    High-performance computing systems execute workloads
+                    submitted by multiple users. Each job requires a certain
+                    number of processors and has an execution time that is
+                    generally unknown before execution.
+                </p>
+
+                <p>
+                    A scheduler must decide which jobs should run and which
+                    should remain in the queue. Prioritizing short jobs may
+                    improve average waiting time, but longer jobs can be
+                    repeatedly delayed.
+                </p>
+
+                <p>
+                    Our objective was to investigate whether machine learning
+                    could predict job runtimes and whether waiting-time-aware
+                    priority could reduce extreme queue delays without
+                    significantly increasing average waiting time.
+                </p>
+
+            </section>
+
+
+            <!-- Dataset -->
+
+            <section id="dataset">
+
+                <h2>2. Dataset and Experimental Setup</h2>
+
+                <p>
+                    We used the MetaCentrum 2013 workload dataset, which
+                    contains historical HPC job information. Our initial
+                    experiment used 10,000 job records, and the expanded
+                    experiment used 150,001 records.
+                </p>
+
+                <p>
+                    The experiments used a simulated cluster containing
+                    1,024 processors. Training, validation, and testing
+                    workloads were separated chronologically to reduce
+                    information leakage.
+                </p>
+
+                <figure>
+
+                    <a
+                        href="../images/posts/hpc-ml/runtime_distribution.png"
+                        target="_blank"
+                    >
+                        <img
+                            src="../images/posts/hpc-ml/runtime_distribution.png"
+                            alt="HPC job runtime distribution"
+                            loading="lazy"
+                        >
+                    </a>
+
+                    <figcaption>
+                        Figure 1. Distribution of job execution times
+                        in the initial workload.
+                    </figcaption>
+
+                </figure>
+
+            </section>
+
+
+            <!-- Machine Learning -->
+
+            <section id="machine-learning">
+
+                <h2>3. Machine Learning Approach</h2>
+
+                <p>
+                    We evaluated Random Forest and Gradient Boosting
+                    regression models for predicting job execution times.
+                    We also compared these models with simpler historical
+                    and requested-walltime baselines.
+                </p>
+
+                <p>
+                    The runtime distribution was highly skewed, making
+                    accurate predictions difficult. We investigated
+                    logarithmic runtime transformations, feature selection,
+                    and hyperparameter tuning.
+                </p>
+
+                <p>
+                    Prediction performance was evaluated using mean absolute
+                    error (MAE), root mean squared error (RMSE), and the
+                    coefficient of determination (R²).
+                </p>
+
+            </section>
+
+
+            <!-- Scheduling Policies -->
+
+            <section id="scheduling">
+
+                <h2>4. Scheduling Policies</h2>
+
+                <p>
+                    We compared several scheduling strategies through
+                    discrete-event simulation.
+                </p>
+
+                <ul>
+
+                    <li>
+                        <strong>FCFS:</strong>
+                        First Come, First Served.
+                    </li>
+
+                    <li>
+                        <strong>SPJF:</strong>
+                        Shortest Predicted Job First.
+                    </li>
+
+                    <li>
+                        <strong>WTAP:</strong>
+                        Waiting-Time-Aware Priority.
+                    </li>
+
+                    <li>
+                        <strong>User-Median SJF:</strong>
+                        Scheduling based on historical user runtime estimates.
+                    </li>
+
+                    <li>
+                        <strong>Walltime SJF:</strong>
+                        Scheduling based on requested execution time.
+                    </li>
+
+                </ul>
+
+                <p>
+                    Our waiting-time-aware scheduling policy combines
+                    predicted execution time with an aging term that
+                    increases the priority of jobs as they wait.
+                </p>
+
+                <div class="formula">
+
+                    P<sub>i</sub>(t) =
+                    T<sub>0</sub> / (r̂<sub>i</sub> + ε)
+                    + λ(t − a<sub>i</sub>) / W<sub>0</sub>
+
+                </div>
+
+                <p>Where:</p>
+
+                <ul>
+
+                    <li>P<sub>i</sub>(t): Job priority</li>
+
+                    <li>r̂<sub>i</sub>: Predicted runtime</li>
+
+                    <li>a<sub>i</sub>: Job arrival time</li>
+
+                    <li>t − a<sub>i</sub>: Elapsed waiting time</li>
+
+                    <li>λ: Aging weight</li>
+
+                    <li>T<sub>0</sub>, W<sub>0</sub>: Normalization constants</li>
+
+                    <li>ε: Constant preventing division by zero</li>
+
+                </ul>
+
+                <p>
+                    When λ equals zero, the waiting-time-aware policy
+                    reduces to shortest predicted job first.
+                </p>
+
+            </section>
+
+
+            <!-- Validation Results -->
+
+            <section id="validation">
+
+                <h2>5. Validation Results</h2>
+
+                <p>
+                    During the expanded validation experiment, we selected
+                    an aging weight of λ = 5. Compared with SPJF,
+                    this reduced mean window-level 95th-percentile waiting
+                    time by 23.17%, while increasing average waiting
+                    time by approximately 6.49%.
+                </p>
+
+                <figure>
+
+                    <a
+                        href="../images/posts/hpc-ml/lambda_tradeoff.png"
+                        target="_blank"
+                    >
+                        <img
+                            src="../images/posts/hpc-ml/lambda_tradeoff.png"
+                            alt="Waiting time tradeoff across aging weights"
+                            loading="lazy"
+                        >
+                    </a>
+
+                    <figcaption>
+                        Figure 2. Validation tradeoff between average
+                        waiting time and tail waiting time.
+                    </figcaption>
+
+                </figure>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Metric</th>
+                                <th>SPJF</th>
+                                <th>WTAP</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>Mean Wait (s)</td>
+                                <td>3,430.07</td>
+                                <td>3,652.62</td>
+                            </tr>
+
+                            <tr>
+                                <td>Mean Window P95 (s)</td>
+                                <td>14,373.00</td>
+                                <td>11,043.07</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p>
+                    Although these results met our validation objective,
+                    we still needed to evaluate the selected policy
+                    using workloads that had not been used during tuning.
+                </p>
+
+            </section>
+
+
+            <!-- Testing Results -->
+
+            <section id="results">
+
+                <h2>6. Held-Out Experimental Results</h2>
+
+                <p>
+                    The validation improvement did not generalize to
+                    the held-out test workloads. SPJF and WTAP produced
+                    identical aggregate waiting-time results.
+                </p>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Scheduling Policy</th>
+
+                                <th>Mean Wait (s)</th>
+
+                                <th>Mean Window P95 (s)</th>
+
+                                <th>Pooled P95 (s)</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+
+                                <td>FCFS</td>
+
+                                <td>1,797.10</td>
+
+                                <td>5,675.68</td>
+
+                                <td>15,702.00</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>SPJF</td>
+
+                                <td>524.68</td>
+
+                                <td>2,013.52</td>
+
+                                <td>4,798.35</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>WTAP</td>
+
+                                <td>524.68</td>
+
+                                <td>2,013.52</td>
+
+                                <td>4,798.35</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>User-Median SJF</td>
+
+                                <td>520.64</td>
+
+                                <td>1,978.02</td>
+
+                                <td>4,726.05</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>Walltime SJF</td>
+
+                                <td>551.93</td>
+
+                                <td>2,235.37</td>
+
+                                <td>5,086.55</td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <figure>
+
+                    <a
+                        href="../images/posts/hpc-ml/final_scheduling_comparison.png"
+                        target="_blank"
+                    >
+                        <img
+                            src="../images/posts/hpc-ml/final_scheduling_comparison.png"
+                            alt="Held-out HPC scheduling policy comparison"
+                            loading="lazy"
+                        >
+                    </a>
+
+                    <figcaption>
+                        Figure 3. Scheduling performance on the expanded
+                        held-out workload. Lower waiting times are preferable.
+                    </figcaption>
+
+                </figure>
+
+                <p>
+                    The user-median baseline also achieved slightly better
+                    mean and tail waiting times than the machine learning
+                    scheduler. This demonstrated the importance of comparing
+                    complex models against simpler alternatives.
+                </p>
+
+            </section>
+
+
+            <!-- Limitations -->
+
+            <section id="limitations">
+
+                <h2>7. Limitations</h2>
+
+                <p>
+                    One limitation of our expanded experiment was low
+                    processor utilization. Average utilization was
+                    approximately 7.36%, and two of the three test
+                    windows experienced no queue delays.
+                </p>
+
+                <p>
+                    Under these conditions, there were fewer opportunities
+                    for waiting-time-aware priority to change scheduling
+                    decisions.
+                </p>
+
+                <p>
+                    Our simulator also started with an empty cluster and
+                    represented processors as interchangeable resources.
+                    Real HPC environments include heterogeneous hardware,
+                    memory constraints, and jobs already running when a
+                    new scheduling window begins.
+                </p>
+
+            </section>
+
+
+            <!-- Future Work -->
+
+            <section id="future-work">
+
+                <h2>8. Future Work</h2>
+
+                <ul>
+
+                    <li>
+                        Evaluate higher-utilization workload conditions.
+                    </li>
+
+                    <li>
+                        Investigate adaptive aging weights.
+                    </li>
+
+                    <li>
+                        Include heterogeneous processors and memory constraints.
+                    </li>
+
+                    <li>
+                        Compare reservation-based backfilling strategies.
+                    </li>
+
+                    <li>
+                        Evaluate warm-start clusters.
+                    </li>
+
+                    <li>
+                        Test the scheduler using independent workload traces.
+                    </li>
+
+                </ul>
+
+            </section>
+
+
+            <!-- Conclusion -->
+
+            <section id="conclusion">
+
+                <h2>9. Conclusion</h2>
+
+                <p>
+                    Our experiments did not provide sufficient evidence
+                    that waiting-time-aware priority improves HPC scheduling
+                    over shortest predicted job first on held-out workloads.
+                </p>
+
+                <p>
+                    The project demonstrated why validation performance
+                    alone is insufficient when evaluating machine learning
+                    systems. A model or scheduling policy must also perform
+                    reliably on unseen data and compete against simpler
+                    baselines.
+                </p>
+
+                <p>
+                    For me, the project was an opportunity to connect
+                    machine learning with operating systems, resource
+                    management, performance analysis, and computer
+                    architecture through a practical experimental study.
+                </p>
+
+            </section>
+
+
+            <!-- Resources -->
+
+            <section id="resources">
+
+                <h2>Project Resources</h2>
+
+                <ul>
+
+                    <li>
+
+                        <a
+                            href="https://github.com/therijalsam/ml-hpc-job-scheduling"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            GitHub Repository
+                        </a>
+
+                    </li>
+
+                    <li>
+
+                        <a
+                            href="https://github.com/therijalsam/ml-hpc-job-scheduling/blob/main/Final_Project.tex"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Complete Project Report Source
+                        </a>
+
+                    </li>
+
+                    <li>
+
+                        <a
+                            href="https://github.com/therijalsam/ml-hpc-job-scheduling/tree/main/HPC_ML_Final_Results"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Experimental Results and Figures
+                        </a>
+
+                    </li>
+
+                </ul>
+
+                <p class="secondary">
+                    This article describes an academic simulation study,
+                    not a production HPC deployment.
+                </p>
+
+            </section>
+
+        </article>
+
+
+        <!-- Footer -->
+
+        <footer>
+
+            <p>
+
+                <a href="../index.html#blog">
+                    ← Back to Portfolio
+                </a>
+
+            </p>
+
+            <p>
+                © 2026 Samrakshan (Sam) Rijal
+            </p>
+
+        </footer>
+
+    </main>
+
+</body>
+
+</html>
